@@ -220,6 +220,39 @@
     </div>
   </div>
 
+  <!-- YOUTUBE VİDEO OYNATICI MODALI -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-3 sm:p-4">
+    <div class="w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50">
+        <h3 id="videoModalTitle" class="font-extrabold text-sm sm:text-base truncate">🎬 Video Ders</h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="videoExternalLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition-colors"
+          >
+            YouTube'da Aç ↗
+          </a>
+          <button id="closeVideoModal" type="button" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="relative aspect-video w-full bg-black">
+        <iframe
+          id="videoFrame"
+          src=""
+          class="w-full h-full border-0"
+          title="YouTube Video Oynatıcı"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
   <!-- UYGULAMA JAVASCRIPT -->
   <script>
     // Kategori Ayarları
@@ -335,13 +368,6 @@
         link: DRIVE_KLASOR_LINK
       },
       {
-        baslik: "Özet Grafikler Arşivi (Drive)",
-        aciklama: "İndirilebilir ve yazdırılabilir tüm özet grafik dosyalarının yer aldığı ortak klasör.",
-        kategori: "Özet Grafikler",
-        tur: "Google Drive Klasörü",
-        link: DRIVE_KLASOR_LINK
-      },
-      {
         baslik: "Dijital Oyunlar Sayfası (Google Sites)",
         aciklama: "Ekstra oyunlar ve sınıf etkinlikleri için Google Sites Dijital Oyunlar sayfası.",
         kategori: "Dijital Oyunlar",
@@ -436,6 +462,11 @@
     const pdfDownloadLink = document.getElementById("pdfDownloadLink");
     const pdfFrame = document.getElementById("pdfFrame");
     const closePdfModal = document.getElementById("closePdfModal");
+    const videoModal = document.getElementById("videoModal");
+    const videoModalTitle = document.getElementById("videoModalTitle");
+    const videoExternalLink = document.getElementById("videoExternalLink");
+    const videoFrame = document.getElementById("videoFrame");
+    const closeVideoModal = document.getElementById("closeVideoModal");
 
     // Tema Yönetimi
     function applyTheme(isDark) {
@@ -513,7 +544,7 @@
 
         const thumbnailHtml = item.youtubeId
           ? `
-            <div class="relative aspect-video w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+            <div class="relative aspect-video w-full overflow-hidden bg-slate-200 dark:bg-slate-800 cursor-pointer" data-video-id="${item.youtubeId}" data-video-title="${item.baslik}" data-video-link="${item.link}">
               <img
                 src="https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg"
                 alt="${item.baslik}"
@@ -577,6 +608,18 @@
               🎮 Oyunu Başlat
             </button>
           `
+          : item.youtubeId
+          ? `
+            <button
+              type="button"
+              data-video-id="${item.youtubeId}"
+              data-video-title="${item.baslik}"
+              data-video-link="${item.link}"
+              class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm"
+            >
+              ▶ Sayfada İzle
+            </button>
+          `
           : item.pdfUrl
           ? `
             <button
@@ -594,14 +637,12 @@
               target="_blank"
               rel="noopener noreferrer"
               class="w-full py-2.5 px-4 rounded-xl ${
-                item.youtubeId
-                  ? "bg-rose-600 hover:bg-rose-700"
-                  : item.gorsel
+                item.gorsel
                   ? "bg-violet-600 hover:bg-violet-700"
                   : "bg-brand-600 hover:bg-brand-700"
               } text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm"
             >
-              ${item.youtubeId ? "▶ YouTube'da İzle ↗" : item.gorsel ? "🔍 Görseli Tam Ekran Aç ↗" : "Aç ↗"}
+              ${item.gorsel ? "🔍 Görseli Tam Ekran Aç ↗" : "Aç ↗"}
             </a>
           `;
 
@@ -633,6 +674,25 @@
       cardsGrid.querySelectorAll("button[data-pdf]").forEach((btn) => {
         btn.addEventListener("click", () => openPdfViewer(btn.dataset.pdf, btn.dataset.pdfTitle));
       });
+
+      cardsGrid.querySelectorAll("[data-video-id]").forEach((el) => {
+        el.addEventListener("click", () => openVideoPlayer(el.dataset.videoId, el.dataset.videoTitle, el.dataset.videoLink));
+      });
+    }
+
+    // Video Oynatıcı Aç/Kapat
+    function openVideoPlayer(videoId, title, externalUrl) {
+      videoModalTitle.textContent = `🎬 ${title}`;
+      videoExternalLink.href = externalUrl || `https://www.youtube.com/watch?v=${videoId}`;
+      videoFrame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+      videoModal.classList.remove("hidden");
+      videoModal.classList.add("flex");
+    }
+
+    function closeVideoPlayer() {
+      videoModal.classList.add("hidden");
+      videoModal.classList.remove("flex");
+      videoFrame.src = "";
     }
 
     // PDF Görüntüleyici Aç/Kapat
@@ -811,6 +871,11 @@
     closePdfModal.addEventListener("click", closePdfViewer);
     pdfModal.addEventListener("click", (e) => {
       if (e.target === pdfModal) closePdfViewer();
+    });
+
+    closeVideoModal.addEventListener("click", closeVideoPlayer);
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeVideoPlayer();
     });
 
     // İlk Yükleme
