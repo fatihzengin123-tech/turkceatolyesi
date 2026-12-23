@@ -114,7 +114,7 @@
     </div>
 
     <!-- Kategori Filtreleri -->
-    <div id="categoryContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6"></div>
+    <div id="categoryContainer" class="flex flex-wrap items-center gap-2 pb-2 mb-6"></div>
 
     <!-- Kartlar Grid -->
     <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
@@ -253,6 +253,64 @@
     </div>
   </div>
 
+  <!-- SINAV SENARYOSU MODALI -->
+  <div id="senaryoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-4">
+    <div class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-teal-600 text-white">
+        <div class="min-w-0">
+          <h3 class="font-extrabold text-sm sm:text-base truncate">📋 Türkçe 1. Dönem 2. Ortak Sınav Senaryosu</h3>
+          <p class="text-[11px] sm:text-xs text-teal-100">5. Sınıf Türkçe • Senaryo 1 • Öğrenme Çıktıları</p>
+        </div>
+        <button id="closeSenaryoModal" type="button" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold shrink-0">
+          ✕
+        </button>
+      </div>
+      <div class="p-4 sm:p-6 overflow-y-auto">
+        <div class="rounded-2xl overflow-hidden border border-teal-200 dark:border-teal-900/50 shadow-sm">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-teal-500 text-white">
+                <th class="py-3 px-4 font-extrabold">ÖĞRENME ÇIKTILARI</th>
+                <th class="py-3 px-4 font-extrabold text-center w-24">SORU SAYISI</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-teal-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
+              <tr>
+                <td class="py-3 px-4">T.O.5.6. Metnin yüzey anlamını belirleyebilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+              <tr class="bg-teal-50/40 dark:bg-slate-800/40">
+                <td class="py-3 px-4">T.O.5.13. Öyküleyici metinde hikâye unsurlarını belirlemeye yönelik çözümleme yapabilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4">T.O.5.15. Metnin anahtar kelimelerini belirlemeye yönelik çözümleme yapabilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+              <tr class="bg-teal-50/40 dark:bg-slate-800/40">
+                <td class="py-3 px-4">T.O.5.19. Metindeki söz sanatlarını belirlemeye yönelik çözümleme yapabilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4">T.O.5.20. Metinden hareketle söz varlığını geliştirmeye yönelik çözümleme yapabilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+              <tr class="bg-teal-50/40 dark:bg-slate-800/40">
+                <td class="py-3 px-4">T.Y.5.5. Yaratıcı yazı yazabilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bg-teal-600 text-white font-extrabold">
+                <td class="py-3 px-4 text-center" colspan="2">TOPLAM 6 SORU</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- UYGULAMA JAVASCRIPT -->
   <script>
     // Kategori Ayarları
@@ -261,6 +319,7 @@
       "İzle & Öğren": { ikon: "🎬" },
       "Özet Grafikler": { ikon: "🖼️" },
       "Dijital Oyunlar": { ikon: "🎮" },
+      "Sınav Senaryosu": { ikon: "📋" },
       "Yazılıya Hazırlık Çalışma Kağıtları": { ikon: "📄" }
     };
 
@@ -292,6 +351,14 @@
         tur: "Video Ders",
         youtubeId: "2LnEaneEBus",
         link: "https://www.youtube.com/watch?v=2LnEaneEBus"
+      },
+      {
+        baslik: "Hikâye Unsurları",
+        aciklama: "Öyküleyici metinlerde olay, kişi, yer, zaman ve anlatıcı gibi hikâye unsurlarını anlatan ders videosu.",
+        kategori: "İzle & Öğren",
+        tur: "Video Ders",
+        youtubeId: "bBOoyqtDLM0",
+        link: "https://youtu.be/bBOoyqtDLM0"
       },
 
       // GITHUB ÖZET GÖRSELLER (Doğrudan kartta görünür)
@@ -327,6 +394,14 @@
         gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/5._S%C4%B1n%C4%B1f_S%C3%B6z_Sanatlar%C4%B1_Rehberi%20(2).png",
         link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/5._S%C4%B1n%C4%B1f_S%C3%B6z_Sanatlar%C4%B1_Rehberi%20(2).png"
       },
+      {
+        baslik: "Hikâyenin Yapı Unsurları ve Anlatım Özellikleri – Özet Görsel",
+        aciklama: "Olay, kişiler, mekân, zaman, anlatıcı türleri (1. ve 3. kişi ağzı) ile gerçek ve kurgusal unsurların görsel özeti.",
+        kategori: "Özet Grafikler",
+        tur: "Özet Grafik",
+        gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Hik%C3%A2yenin_Yap%C4%B1_Unsurlar%C4%B1_%C4%B0nfografi%C4%9Fi.png",
+        link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Hik%C3%A2yenin_Yap%C4%B1_Unsurlar%C4%B1_%C4%B0nfografi%C4%9Fi.png"
+      },
 
       // İNTERAKTİF 10 SORULUK 5. SINIF OYUNLARI
       {
@@ -350,8 +425,22 @@
         tur: "İnteraktif Oyun",
         oyunId: "sozSanatlari"
       },
+      {
+        baslik: "Tren Hattı Kaosu: Hikâye Unsurları",
+        aciklama: "Cümleler üzerinden kişi, yer (mekân), zaman ve olay unsurlarını bulacağın, 27 saniye süreli eğlenceli oyun.",
+        kategori: "Dijital Oyunlar",
+        tur: "Web Oyunu",
+        link: "https://tren-hatti-kaosu.netlify.app/"
+      },
 
       // GOOGLE DRIVE ARŞİVİ
+      {
+        baslik: "Türkçe 1. Dönem 2. Ortak Sınav Senaryosu",
+        aciklama: "5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı Sınavı Senaryo 1 öğrenme çıktıları ve soru dağılım tablosu (Toplam 6 soru).",
+        kategori: "Sınav Senaryosu",
+        tur: "Sınav Senaryosu",
+        senaryo: true
+      },
       {
         baslik: "5. Sınıf Türkçe Yazılıya Hazırlık Konu Anlatımı (PDF)",
         aciklama: "Yazılıya hazırlık için hazırladığımız özet konu anlatım dosyası. Site içinde ayrı sayfada okuyabilir veya indirebilirsin.",
@@ -467,6 +556,8 @@
     const videoExternalLink = document.getElementById("videoExternalLink");
     const videoFrame = document.getElementById("videoFrame");
     const closeVideoModal = document.getElementById("closeVideoModal");
+    const senaryoModal = document.getElementById("senaryoModal");
+    const closeSenaryoModal = document.getElementById("closeSenaryoModal");
 
     // Tema Yönetimi
     function applyTheme(isDark) {
@@ -494,7 +585,7 @@
           <button
             type="button"
             data-kat="${kat}"
-            class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold border transition-all ${
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl text-xs sm:text-sm font-semibold border transition-all ${
               aktif
                 ? "bg-brand-600 text-white border-brand-600 shadow-sm shadow-brand-500/30"
                 : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-brand-400"
@@ -631,6 +722,16 @@
               📖 Özet PDF'i Aç
             </button>
           `
+          : item.senaryo
+          ? `
+            <button
+              type="button"
+              data-senaryo="true"
+              class="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm"
+            >
+              📋 Senaryo Tablosunu Aç
+            </button>
+          `
           : `
             <a
               href="${item.link}"
@@ -677,6 +778,13 @@
 
       cardsGrid.querySelectorAll("[data-video-id]").forEach((el) => {
         el.addEventListener("click", () => openVideoPlayer(el.dataset.videoId, el.dataset.videoTitle, el.dataset.videoLink));
+      });
+
+      cardsGrid.querySelectorAll("button[data-senaryo]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          senaryoModal.classList.remove("hidden");
+          senaryoModal.classList.add("flex");
+        });
       });
     }
 
@@ -876,6 +984,17 @@
     closeVideoModal.addEventListener("click", closeVideoPlayer);
     videoModal.addEventListener("click", (e) => {
       if (e.target === videoModal) closeVideoPlayer();
+    });
+
+    closeSenaryoModal.addEventListener("click", () => {
+      senaryoModal.classList.add("hidden");
+      senaryoModal.classList.remove("flex");
+    });
+    senaryoModal.addEventListener("click", (e) => {
+      if (e.target === senaryoModal) {
+        senaryoModal.classList.add("hidden");
+        senaryoModal.classList.remove("flex");
+      }
     });
 
     // İlk Yükleme
