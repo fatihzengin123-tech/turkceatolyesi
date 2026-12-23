@@ -192,12 +192,40 @@
     </div>
   </div>
 
+  <!-- PDF GÖRÜNTÜLEME SAYFASI (MODAL) -->
+  <div id="pdfModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-2 sm:p-4">
+    <div class="w-full max-w-5xl h-[90vh] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50">
+        <div class="min-w-0">
+          <h3 id="pdfModalTitle" class="font-extrabold text-sm sm:text-base truncate">📄 Özet Çalışma Dosyası</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="pdfDownloadLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition-colors"
+          >
+            Yeni Sekmede Aç ↗
+          </a>
+          <button id="closePdfModal" type="button" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 bg-slate-100 dark:bg-slate-950">
+        <iframe id="pdfFrame" src="" class="w-full h-full border-0" title="PDF Görüntüleyici"></iframe>
+      </div>
+    </div>
+  </div>
+
   <!-- UYGULAMA JAVASCRIPT -->
   <script>
     // Kategori Ayarları
     const KATEGORI_AYARLARI = {
       "Tümü": { ikon: "✨" },
-      "Konu Anlatımları": { ikon: "🎬" },
+      "İzle & Öğren": { ikon: "🎬" },
       "Özet Grafikler": { ikon: "🖼️" },
       "Dijital Oyunlar": { ikon: "🎮" },
       "Yazılıya Hazırlık Çalışma Kağıtları": { ikon: "📄" }
@@ -211,23 +239,23 @@
       {
         baslik: "Düşünceyi Geliştirme Yolları",
         aciklama: "Tanımlama, karşılaştırma, örneklendirme, benzetme ve sayısal verilerden yararlanma konu anlatım videosu.",
-        kategori: "Konu Anlatımları",
-        tur: "Video Ders",
-        youtubeId: "VyEXXhpBx50",
-        link: "https://www.youtube.com/watch?v=VyEXXhpBx50"
-      },
-      {
-        baslik: "Derin Anlam (Yüzey ve Derin Anlam)",
-        aciklama: "Metinde doğrudan söylenen yüzey anlam ile ipuçlarından çıkarılan derin anlam arasındaki farkı anlatan ders videosu.",
-        kategori: "Konu Anlatımları",
+        kategori: "İzle & Öğren",
         tur: "Video Ders",
         youtubeId: "dY5UiO5hWfw",
         link: "https://www.youtube.com/watch?v=dY5UiO5hWfw&t=85s"
       },
       {
+        baslik: "Derin Anlam (Yüzey ve Derin Anlam)",
+        aciklama: "Metinde doğrudan söylenen yüzey anlam ile ipuçlarından çıkarılan derin anlam arasındaki farkı anlatan ders videosu.",
+        kategori: "İzle & Öğren",
+        tur: "Video Ders",
+        youtubeId: "VyEXXhpBx50",
+        link: "https://www.youtube.com/watch?v=VyEXXhpBx50"
+      },
+      {
         baslik: "Söz Sanatları",
         aciklama: "Kişileştirme, benzetme, konuşturma ve abartma söz sanatlarını örneklerle anlatan ders videosu.",
-        kategori: "Konu Anlatımları",
+        kategori: "İzle & Öğren",
         tur: "Video Ders",
         youtubeId: "2LnEaneEBus",
         link: "https://www.youtube.com/watch?v=2LnEaneEBus"
@@ -236,7 +264,7 @@
       // GITHUB ÖZET GÖRSELLER (Doğrudan kartta görünür)
       {
         baslik: "Düşünceyi Geliştirme Yolları – Özet Görsel",
-        aciklama: "Tanımlama, karşılaştırma, örneklendirme, benzetme ve sayısal verilerden yararlanma konularının tek sayfalık görsel özeti.",
+        aciklama: "Tanımlama, karşılaştırma, örneklendirme, benzetme ve sayısal verilerden yararlanmanın görsel özeti.",
         kategori: "Özet Grafikler",
         tur: "Özet Grafik",
         gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/D%C3%BC%C5%9F%C3%BCnceyi_Geli%C5%9Ftirme_Yollar%C4%B1_G%C3%B6rseli.png",
@@ -247,16 +275,24 @@
         aciklama: "Metinde doğrudan söylenen yüzey anlam ile bağlamdan ve ipuçlarından çıkarılan derin anlamın karşılaştırmalı görsel özeti.",
         kategori: "Özet Grafikler",
         tur: "Özet Grafik",
+        gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Okudu%C4%9Funu_Anlama_Rehberi.png",
+        link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Okudu%C4%9Funu_Anlama_Rehberi.png"
+      },
+      {
+        baslik: "Metinde Yüzey ve Derin Anlam – Detaylı Görsel",
+        aciklama: "Yüzey anlam ve derin anlam arasındaki farkları örneklerle gösteren özet grafik.",
+        kategori: "Özet Grafikler",
+        tur: "Özet Grafik",
         gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Metinde_Y%C3%BCzey_ve_Derin_Anlam%20(1).png",
         link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Metinde_Y%C3%BCzey_ve_Derin_Anlam%20(1).png"
       },
       {
-        baslik: "Okuduğunu Anlama Rehberi – Özet Görsel",
-        aciklama: "Metni daha iyi anlamak için okuma öncesi, sırası ve sonrasında uygulanacak adımların görsel özeti.",
+        baslik: "5. Sınıf Söz Sanatları Rehberi – Özet Görsel",
+        aciklama: "Kişileştirme, benzetme, konuşturma ve abartma söz sanatlarını örneklerle özetleyen görsel rehber.",
         kategori: "Özet Grafikler",
         tur: "Özet Grafik",
-        gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Okudu%C4%9Funu_Anlama_Rehberi.png",
-        link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Okudu%C4%9Funu_Anlama_Rehberi.png"
+        gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/5._S%C4%B1n%C4%B1f_S%C3%B6z_Sanatlar%C4%B1_Rehberi%20(2).png",
+        link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/5._S%C4%B1n%C4%B1f_S%C3%B6z_Sanatlar%C4%B1_Rehberi%20(2).png"
       },
 
       // İNTERAKTİF 10 SORULUK 5. SINIF OYUNLARI
@@ -283,6 +319,14 @@
       },
 
       // GOOGLE DRIVE ARŞİVİ
+      {
+        baslik: "5. Sınıf Türkçe Yazılıya Hazırlık Konu Anlatımı (PDF)",
+        aciklama: "Yazılıya hazırlık için hazırladığımız özet konu anlatım dosyası. Site içinde ayrı sayfada okuyabilir veya indirebilirsin.",
+        kategori: "Yazılıya Hazırlık Çalışma Kağıtları",
+        tur: "Özet PDF",
+        pdfUrl: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/5.%20S%C4%B1n%C4%B1f%20T%C3%BCrk%C3%A7e%20Yaz%C4%B1l%C4%B1ya%20Haz%C4%B1rl%C4%B1k%20Konu%20Anlat%C4%B1m%C4%B1.pdf",
+        link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/5.%20S%C4%B1n%C4%B1f%20T%C3%BCrk%C3%A7e%20Yaz%C4%B1l%C4%B1ya%20Haz%C4%B1rl%C4%B1k%20Konu%20Anlat%C4%B1m%C4%B1.pdf"
+      },
       {
         baslik: "Tüm PDF ve Çalışma Kağıtları (Drive)",
         aciklama: "Yazılıya hazırlık çalışma kağıtları, testler ve sınıf içi etkinlik PDF dosyalarının bulunduğu ortak klasör.",
@@ -387,6 +431,11 @@
     const openPwaBtnMobile = document.getElementById("openPwaBtnMobile");
     const closePwaModal = document.getElementById("closePwaModal");
     const closePwaBtn = document.getElementById("closePwaBtn");
+    const pdfModal = document.getElementById("pdfModal");
+    const pdfModalTitle = document.getElementById("pdfModalTitle");
+    const pdfDownloadLink = document.getElementById("pdfDownloadLink");
+    const pdfFrame = document.getElementById("pdfFrame");
+    const closePdfModal = document.getElementById("closePdfModal");
 
     // Tema Yönetimi
     function applyTheme(isDark) {
@@ -528,6 +577,17 @@
               🎮 Oyunu Başlat
             </button>
           `
+          : item.pdfUrl
+          ? `
+            <button
+              type="button"
+              data-pdf="${item.pdfUrl}"
+              data-pdf-title="${item.baslik}"
+              class="w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm"
+            >
+              📖 Özet PDF'i Aç
+            </button>
+          `
           : `
             <a
               href="${item.link}"
@@ -569,6 +629,25 @@
       cardsGrid.querySelectorAll("button[data-oyun]").forEach((btn) => {
         btn.addEventListener("click", () => startGame(btn.dataset.oyun));
       });
+
+      cardsGrid.querySelectorAll("button[data-pdf]").forEach((btn) => {
+        btn.addEventListener("click", () => openPdfViewer(btn.dataset.pdf, btn.dataset.pdfTitle));
+      });
+    }
+
+    // PDF Görüntüleyici Aç/Kapat
+    function openPdfViewer(url, title) {
+      pdfModalTitle.textContent = `📄 ${title}`;
+      pdfDownloadLink.href = url;
+      pdfFrame.src = `https://docs.google.com/gview?url=${encodeURIComponent(url)}&embedded=true`;
+      pdfModal.classList.remove("hidden");
+      pdfModal.classList.add("flex");
+    }
+
+    function closePdfViewer() {
+      pdfModal.classList.add("hidden");
+      pdfModal.classList.remove("flex");
+      pdfFrame.src = "";
     }
 
     // Ödül Gülücüğü Göster
@@ -727,6 +806,11 @@
     closePwaBtn.addEventListener("click", closePwa);
     pwaModal.addEventListener("click", (e) => {
       if (e.target === pwaModal) closePwa();
+    });
+
+    closePdfModal.addEventListener("click", closePdfViewer);
+    pdfModal.addEventListener("click", (e) => {
+      if (e.target === pdfModal) closePdfViewer();
     });
 
     // İlk Yükleme
