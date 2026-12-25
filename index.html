@@ -3,475 +3,1010 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Türkçe Atölyesi | 5. Sınıf</title>
+  <title>Türkçe Atölyesi – 5. Sınıflar</title>
+  <meta name="description" content="Furtuni ve İsak Pinhas Ortaokulu 5. Sınıflar Türkçe Atölyesi – Videolar, özet grafikler, dijital oyunlar ve çalışma kağıtları." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-hover: #26354d;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #38bdf8;
-      --accent: #818cf8;
-      --border: #334155;
-      --badge-bg: rgba(56, 189, 248, 0.14);
-      --badge-text: #7dd3fc;
-      --success: #10b981;
-      --warn: #f59e0b;
+    /* Ödül gülücüğü animasyonu */
+    @keyframes popBounce {
+      0% { transform: scale(0.4) translateY(20px); opacity: 0; }
+      45% { transform: scale(1.2) translateY(-6px); opacity: 1; }
+      75% { transform: scale(0.95) translateY(0); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 0; }
     }
-
-    body.light {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface-hover: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #0284c7;
-      --accent: #4f46e5;
-      --border: #cbd5e1;
-      --badge-bg: rgba(2, 132, 199, 0.12);
-      --badge-text: #0369a1;
+    .reward-pop {
+      animation: popBounce 1.1s ease-out forwards;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      transition: background 0.25s, color 0.25s;
-      padding-bottom: 48px;
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* Üst Başlık */
-    header {
-      background: linear-gradient(135deg, #0f172a, #1e1b4b);
-      color: #f8fafc;
-      padding: 28px 0 24px;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-      margin-bottom: 22px;
-    }
-
-    .header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand h1 {
-      font-size: 1.75rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand p {
-      color: #cbd5e1;
-      font-size: 0.95rem;
-      margin-top: 4px;
-    }
-
-    .theme-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .theme-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    /* Duyuru Bandı */
-    .announcement {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--warn);
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    .announcement-icon {
-      font-size: 1.4rem;
-    }
-
-    .announcement h3 {
-      font-size: 0.98rem;
-      margin-bottom: 2px;
-    }
-
-    .announcement p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* Arama ve Filtreler */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 1rem;
-      outline: none;
-    }
-
-    .search-box:focus {
-      border-color: var(--primary);
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .filter-btn.active {
-      background: var(--primary);
-      color: #0f172a;
-      border-color: var(--primary);
-    }
-
-    /* Kart Izgarası */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.15s, border-color 0.15s;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary);
-      background: var(--surface-hover);
-    }
-
-    .card.featured {
-      border: 2px solid var(--primary);
-      box-shadow: 0 10px 28px rgba(56, 189, 248, 0.12);
-    }
-
-    .card-top {
-      margin-bottom: 14px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .badge.new {
-      background: rgba(16, 185, 129, 0.18);
-      color: var(--success);
-    }
-
-    .card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-      line-height: 1.35;
-    }
-
-    .card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .btn-link {
-      display: inline-block;
-      text-align: center;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-size: 0.93rem;
-      transition: opacity 0.15s;
-    }
-
-    .btn-link:hover {
-      opacity: 0.92;
-    }
-
-    /* Ana Ekrana Ekle Rehberi */
-    .install-guide {
-      margin-top: 28px;
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .install-guide strong {
-      color: var(--text);
-    }
-
-    .empty-msg {
-      display: none;
-      text-align: center;
-      padding: 36px 16px;
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 32px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    /* Yatay kaydırma çubuğunu gizle (kategori barı) */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
 
-  <header>
-    <div class="container">
-      <div class="header-top">
-        <div class="brand">
-          <h1>📚 Türkçe Atölyesi</h1>
-          <p>5. Sınıf Konu Anlatımları, Özetler ve Eğitsel Oyunlar — Fatih Zengin</p>
+  <!-- ÜST BİLGİ / DUYURU BANDI -->
+  <div class="bg-gradient-to-r from-brand-600 via-indigo-600 to-violet-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    📚 Furtuni ve İsak Pinhas Ortaokulu • <strong>5. Sınıflar</strong> • Türkçe Öğretmeni: Fatih Zengin
+  </div>
+
+  <!-- SABİT ÜST MENÜ -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Logo & Başlık -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md shadow-brand-500/20 shrink-0">
+          📖
         </div>
-        <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()">☀️ Açık Tema</button>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate">Türkçe Atölyesi</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">5. Sınıflar Öğrenme Platformu</p>
+        </div>
+      </div>
+
+      <!-- Sağ Aksiyonlar -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="openPwaBtn"
+          type="button"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 dark:bg-brand-500/15 dark:text-brand-300 dark:hover:bg-brand-500/25 transition-colors"
+        >
+          📲 Ana Ekrana Ekle
+        </button>
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Tema Değiştir"
+          class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-lg transition-colors"
+        >
+          <span id="themeIcon">🌙</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Duyuru -->
-    <div class="announcement">
-      <div class="announcement-icon">📢</div>
-      <div>
-        <h3>Haftalık Duyuru</h3>
-        <p>Yeni <strong>Tren Hattı Kaosu: Hikâye Unsurları (Uzay Sürümü)</strong> oyunu eklendi! Konu videolarını izleyip oyunlarla pratik yapmayı unutmayın.</p>
+  <!-- ANA İÇERİK -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Arama ve Mobil Ana Ekrana Ekle -->
+    <div class="flex flex-col sm:flex-row gap-3 mb-6">
+      <div class="relative flex-1">
+        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.65a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0z" />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Video, oyun, özet grafik veya konu ara..."
+          class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm sm:text-base shadow-sm"
+        />
       </div>
+      <button
+        id="openPwaBtnMobile"
+        type="button"
+        class="sm:hidden inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-sm font-semibold bg-brand-600 text-white shadow-sm active:scale-[0.99]"
+      >
+        📲 Ana Ekrana Ekle
+      </button>
     </div>
 
-    <!-- Arama ve Kategori Filtreleri -->
-    <div class="controls">
-      <input
-        type="text"
-        id="search-input"
-        class="search-box"
-        placeholder="🔍 Konu, oyun veya video ara... (örneğin: Hikâye, Söz Sanatları, Derin Anlam)"
-        oninput="filterCards()"
-      />
-      <div class="filters">
-        <button class="filter-btn active" onclick="setCategory('all', this)">Tümü</button>
-        <button class="filter-btn" onclick="setCategory('oyun', this)">🎮 Oyunlar</button>
-        <button class="filter-btn" onclick="setCategory('video', this)">🎬 Videolar</button>
-        <button class="filter-btn" onclick="setCategory('ozet', this)">📄 Özet & Materyal</button>
-      </div>
-    </div>
+    <!-- Kategori Filtreleri -->
+    <div id="categoryContainer" class="flex flex-wrap items-center gap-2 pb-2 mb-6"></div>
 
-    <!-- İçerik Kartları -->
-    <div class="grid" id="cards-grid">
+    <!-- Kartlar Grid -->
+    <div id="cardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
 
-      <!-- OYUN: YENİ UZAY SÜRÜMÜ -->
-      <article class="card featured" data-category="oyun" data-search="tren hattı kaosu hikâye unsurları uzay oyun kişi yer zaman olay">
-        <div class="card-top">
-          <span class="badge new">🆕 YENİ OYUN</span>
-          <h2>🚀 Tren Hattı Kaosu: Hikâye Unsurları (Uzay Sürümü)</h2>
-          <p>Uzay temalı tam cümleler içinde <strong>Kişi, Yer, Zaman ve Olay</strong> unsurlarını yakala! Ses efektli, süreli, 3 can haklı ve kombo puanlı.</p>
-        </div>
-        <a href="https://space-story-elements.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-link">
-          🎮 Oyunu Başlat
-        </a>
-      </article>
-
-      <!-- OYUN: KLASİK SÜRÜM -->
-      <article class="card" data-category="oyun" data-search="tren hattı kaosu hikâye unsurları klasik oyun">
-        <div class="card-top">
-          <span class="badge">🎮 OYUN</span>
-          <h2>🚂 Tren Hattı Kaosu: Hikâye Unsurları</h2>
-          <p>Hızlı tempolu hikâye unsurları eşleştirme oyunu. Süre dolmadan doğru makasa bas, yüksek puan topla.</p>
-        </div>
-        <a href="https://tren-hatti-kaosu.netlify.app/" target="_blank" rel="noopener noreferrer" class="btn-link">
-          🎮 Oyunu Başlat
-        </a>
-      </article>
-
-      <!-- VİDEO: HİKÂYE UNSURLARI -->
-      <article class="card" data-category="video" data-search="hikâye unsurları video konu anlatımı youtube">
-        <div class="card-top">
-          <span class="badge">🎬 VİDEO</span>
-          <h2>Hikâye Unsurları</h2>
-          <p>Olay, kişi, yer (mekân) ve zaman unsurlarını örneklerle pekiştiren konu anlatım videosu.</p>
-        </div>
-        <a href="https://www.youtube.com/results?search_query=5.+s%C4%B1n%C4%B1f+hikaye+unsurlar%C4%B1+konu+anlat%C4%B1m%C4%B1" target="_blank" rel="noopener noreferrer" class="btn-link">
-          ▶️ YouTube'da Aç
-        </a>
-      </article>
-
-      <!-- VİDEO: DÜŞÜNCEYİ GELİŞTİRME YOLLARI -->
-      <article class="card" data-category="video" data-search="düşünceyi geliştirme yolları video konu anlatımı youtube">
-        <div class="card-top">
-          <span class="badge">🎬 VİDEO</span>
-          <h2>Düşünceyi Geliştirme Yolları</h2>
-          <p>Tanımlama, örneklendirme, karşılaştırma ve benzetme yöntemlerinin kısa ve anlaşılır anlatımı.</p>
-        </div>
-        <a href="https://www.youtube.com/results?search_query=5.+s%C4%B1n%C4%B1f+d%C3%BC%C5%9F%C3%BCnceyi+geli%C5%9Ftirme+yollar%C4%B1" target="_blank" rel="noopener noreferrer" class="btn-link">
-          ▶️ YouTube'da Aç
-        </a>
-      </article>
-
-      <!-- VİDEO: DERİN ANLAM -->
-      <article class="card" data-category="video" data-search="derin anlam yüzey anlam video konu anlatımı youtube">
-        <div class="card-top">
-          <span class="badge">🎬 VİDEO</span>
-          <h2>Derin Anlam ve Yüzey Anlam</h2>
-          <p>Metinlerde açıkça yazılan yüzey anlam ile satır aralarındaki derin anlamı ayırt etme rehberi.</p>
-        </div>
-        <a href="https://www.youtube.com/results?search_query=5.+s%C4%B1n%C4%B1f+derin+anlam+y%C3%BCzey+anlam" target="_blank" rel="noopener noreferrer" class="btn-link">
-          ▶️ YouTube'da Aç
-        </a>
-      </article>
-
-      <!-- VİDEO: SÖZ SANATLARI -->
-      <article class="card" data-category="video" data-search="söz sanatları benzetme kişileştirme abartma konuşturma video youtube">
-        <div class="card-top">
-          <span class="badge">🎬 VİDEO</span>
-          <h2>Söz Sanatları</h2>
-          <p>Benzetme, kişileştirme, konuşturma ve abartma sanatlarını eğlenceli örneklerle öğren.</p>
-        </div>
-        <a href="https://www.youtube.com/results?search_query=5.+s%C4%B1n%C4%B1f+s%C3%B6z+sanatlar%C4%B1" target="_blank" rel="noopener noreferrer" class="btn-link">
-          ▶️ YouTube'da Aç
-        </a>
-      </article>
-
-      <!-- ÖZET & MATERYAL -->
-      <article class="card" data-category="ozet" data-search="özet pdf çalışma kağıdı materyal yazılı hazırlık">
-        <div class="card-top">
-          <span class="badge">📄 ÖZET & MATERYAL</span>
-          <h2>Konu Özeti ve Çalışma Kâğıtları</h2>
-          <p>Yazılıya hazırlık notları, görsel konu özetleri ve yazdırılabilir çalışma kâğıtlarına buradan ulaşabilirsiniz.</p>
-        </div>
-        <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="btn-link">
-          📂 Klasörü Aç
-        </a>
-      </article>
-
-    </div>
-
-    <div class="empty-msg" id="empty-msg">
-      Aradığınız kriterlere uygun içerik bulunamadı.
-    </div>
-
-    <!-- Ana Ekrana Ekle Rehberi -->
-    <div class="install-guide">
-      📱 <strong>Ana Ekrana Ekle:</strong> Telefon veya tablette tarayıcı menüsünden (Chrome'da sağ üstteki <strong>⋮</strong> veya Safari'de <strong>Paylaş</strong> simgesi) <strong>"Ana ekrana ekle"</strong> seçeneğine dokunarak Türkçe Atölyesi'ni uygulama gibi açabilirsiniz.
+    <!-- Sonuç Bulunamadı Durumu -->
+    <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 mt-4">
+      <div class="text-5xl mb-3">🔍</div>
+      <h2 class="text-lg font-bold mb-1">Aradığınız içerik bulunamadı</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Farklı bir kelime deneyin veya tüm kategorileri seçin.</p>
     </div>
   </main>
 
-  <footer>
-    Türkçe Atölyesi • 5. Sınıf Dijital Kaynak Portalı
+  <!-- ALT BİLGİ -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-5 px-4 mt-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400 text-center">
+      <span>© 2026 Türkçe Atölyesi – 5. Sınıflar</span>
+      <span>Furtuni ve İsak Pinhas Ortaokulu • Türkçe Öğretmeni Fatih Zengin</span>
+    </div>
   </footer>
 
+  <!-- OYUN MODALI -->
+  <div id="gameModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-4">
+    <div class="relative w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Ödül Gülücüğü Overlay -->
+      <div id="rewardOverlay" class="pointer-events-none hidden absolute inset-0 z-20 flex flex-col items-center justify-center">
+        <div id="rewardEmoji" class="text-7xl sm:text-8xl drop-shadow-xl">😄</div>
+        <div id="rewardText" class="mt-2 px-4 py-1.5 rounded-full bg-emerald-600 text-white font-extrabold text-sm sm:text-base shadow-lg">Aferin!</div>
+      </div>
+
+      <!-- Modal Üst Bar -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50">
+        <div class="min-w-0">
+          <h3 id="gameTitle" class="font-extrabold text-base sm:text-lg truncate">Oyun</h3>
+          <div class="flex items-center gap-3 text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">
+            <span id="gameLives">❤️❤️❤️</span>
+            <span id="gameScore">Puan: 0</span>
+            <span id="gameStreak" class="text-amber-600 dark:text-amber-400"></span>
+          </div>
+        </div>
+        <button id="closeGameModal" type="button" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- İlerleme Çubuğu -->
+      <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800">
+        <div id="gameProgress" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Oyun Gövdesi -->
+      <div id="gameBody" class="p-5 sm:p-6 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ANA EKRANA EKLE MODALI -->
+  <div id="pwaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 class="font-extrabold text-base">📲 Ana Ekrana Nasıl Eklenir?</h3>
+        <button id="closePwaModal" type="button" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-sm text-slate-600 dark:text-slate-300">
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+          <p class="font-bold text-slate-900 dark:text-white mb-1">🤖 Android (Chrome)</p>
+          <p>Sağ üstteki <strong>üç nokta (⋮)</strong> menüsüne dokunun ve <strong>“Ana ekrana ekle”</strong> seçeneğini seçin.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70">
+          <p class="font-bold text-slate-900 dark:text-white mb-1">🍎 iPhone / iPad (Safari)</p>
+          <p>Alt ortadaki <strong>Paylaş</strong> simgesine dokunun ve <strong>“Ana Ekrana Ekle”</strong> seçeneğini seçin.</p>
+        </div>
+        <button id="closePwaBtn" type="button" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors">
+          Anladım
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF GÖRÜNTÜLEME SAYFASI (MODAL) -->
+  <div id="pdfModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-2 sm:p-4">
+    <div class="w-full max-w-5xl h-[90vh] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50">
+        <div class="min-w-0">
+          <h3 id="pdfModalTitle" class="font-extrabold text-sm sm:text-base truncate">📄 Özet Çalışma Dosyası</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="pdfDownloadLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition-colors"
+          >
+            Yeni Sekmede Aç ↗
+          </a>
+          <button id="closePdfModal" type="button" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 bg-slate-100 dark:bg-slate-950">
+        <iframe id="pdfFrame" src="" class="w-full h-full border-0" title="PDF Görüntüleyici"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- YOUTUBE VİDEO OYNATICI MODALI -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-3 sm:p-4">
+    <div class="w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/50">
+        <h3 id="videoModalTitle" class="font-extrabold text-sm sm:text-base truncate">🎬 Video Ders</h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            id="videoExternalLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition-colors"
+          >
+            YouTube'da Aç ↗
+          </a>
+          <button id="closeVideoModal" type="button" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center font-bold">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="relative aspect-video w-full bg-black">
+        <iframe
+          id="videoFrame"
+          src=""
+          class="w-full h-full border-0"
+          title="YouTube Video Oynatıcı"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINAV SENARYOSU MODALI -->
+  <div id="senaryoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-4">
+    <div class="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 bg-teal-600 text-white">
+        <div class="min-w-0">
+          <h3 class="font-extrabold text-sm sm:text-base truncate">📋 Türkçe 1. Dönem 2. Ortak Sınav Senaryosu</h3>
+          <p class="text-[11px] sm:text-xs text-teal-100">5. Sınıf Türkçe • Senaryo 1 • Öğrenme Çıktıları</p>
+        </div>
+        <button id="closeSenaryoModal" type="button" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold shrink-0">
+          ✕
+        </button>
+      </div>
+      <div class="p-4 sm:p-6 overflow-y-auto">
+        <div class="rounded-2xl overflow-hidden border border-teal-200 dark:border-teal-900/50 shadow-sm">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-teal-500 text-white">
+                <th class="py-3 px-4 font-extrabold">ÖĞRENME ÇIKTILARI</th>
+                <th class="py-3 px-4 font-extrabold text-center w-24">SORU SAYISI</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-teal-100 dark:divide-slate-800 bg-white dark:bg-slate-900">
+              <tr>
+                <td class="py-3 px-4">T.O.5.6. Metnin yüzey anlamını belirleyebilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+              <tr class="bg-teal-50/40 dark:bg-slate-800/40">
+                <td class="py-3 px-4">T.O.5.13. Öyküleyici metinde hikâye unsurlarını belirlemeye yönelik çözümleme yapabilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4">T.O.5.15. Metnin anahtar kelimelerini belirlemeye yönelik çözümleme yapabilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+              <tr class="bg-teal-50/40 dark:bg-slate-800/40">
+                <td class="py-3 px-4">T.O.5.19. Metindeki söz sanatlarını belirlemeye yönelik çözümleme yapabilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4">T.O.5.20. Metinden hareketle söz varlığını geliştirmeye yönelik çözümleme yapabilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+              <tr class="bg-teal-50/40 dark:bg-slate-800/40">
+                <td class="py-3 px-4">T.Y.5.5. Yaratıcı yazı yazabilme</td>
+                <td class="py-3 px-4 text-center font-bold text-teal-700 dark:text-teal-400">1</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bg-teal-600 text-white font-extrabold">
+                <td class="py-3 px-4 text-center" colspan="2">TOPLAM 6 SORU</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UYGULAMA JAVASCRIPT -->
   <script>
-    let currentCategory = "all";
+    // Kategori Ayarları
+    const KATEGORI_AYARLARI = {
+      "Tümü": { ikon: "✨" },
+      "İzle & Öğren": { ikon: "🎬" },
+      "Özet Grafikler": { ikon: "🖼️" },
+      "Dijital Oyunlar": { ikon: "🎮" },
+      "Sınav Senaryosu": { ikon: "📋" },
+      "Yazılıya Hazırlık Çalışma Kağıtları": { ikon: "📄" }
+    };
 
-    function toggleTheme() {
-      const isLight = document.body.classList.toggle("light");
-      const btn = document.getElementById("theme-toggle");
-      btn.textContent = isLight ? "🌙 Koyu Tema" : "☀️ Açık Tema";
-      localStorage.setItem("ta-theme", isLight ? "light" : "dark");
-    }
+    const DRIVE_KLASOR_LINK = "https://drive.google.com/drive/folders/1_ZH9OJZpknVTBs032GI9Ekr3XKSGJFsa?usp=sharing";
 
-    function loadTheme() {
-      if (localStorage.getItem("ta-theme") === "light") {
-        document.body.classList.add("light");
-        document.getElementById("theme-toggle").textContent = "🌙 Koyu Tema";
+    // Tüm İçerikler
+    const ICERIKLER = [
+      // YOUTUBE VİDEOLARI
+      {
+        baslik: "Düşünceyi Geliştirme Yolları",
+        aciklama: "Tanımlama, karşılaştırma, örneklendirme, benzetme ve sayısal verilerden yararlanma konu anlatım videosu.",
+        kategori: "İzle & Öğren",
+        tur: "Video Ders",
+        youtubeId: "dY5UiO5hWfw",
+        link: "https://www.youtube.com/watch?v=dY5UiO5hWfw&t=85s"
+      },
+      {
+        baslik: "Derin Anlam (Yüzey ve Derin Anlam)",
+        aciklama: "Metinde doğrudan söylenen yüzey anlam ile ipuçlarından çıkarılan derin anlam arasındaki farkı anlatan ders videosu.",
+        kategori: "İzle & Öğren",
+        tur: "Video Ders",
+        youtubeId: "VyEXXhpBx50",
+        link: "https://www.youtube.com/watch?v=VyEXXhpBx50"
+      },
+      {
+        baslik: "Söz Sanatları",
+        aciklama: "Kişileştirme, benzetme, konuşturma ve abartma söz sanatlarını örneklerle anlatan ders videosu.",
+        kategori: "İzle & Öğren",
+        tur: "Video Ders",
+        youtubeId: "2LnEaneEBus",
+        link: "https://www.youtube.com/watch?v=2LnEaneEBus"
+      },
+      {
+        baslik: "Hikâye Unsurları",
+        aciklama: "Öyküleyici metinlerde olay, kişi, yer, zaman ve anlatıcı gibi hikâye unsurlarını anlatan ders videosu.",
+        kategori: "İzle & Öğren",
+        tur: "Video Ders",
+        youtubeId: "bBOoyqtDLM0",
+        link: "https://youtu.be/bBOoyqtDLM0"
+      },
+
+      // GITHUB ÖZET GÖRSELLER
+      {
+        baslik: "Düşünceyi Geliştirme Yolları – Özet Görsel",
+        aciklama: "Tanımlama, karşılaştırma, örneklendirme, benzetme ve sayısal verilerden yararlanmanın görsel özeti.",
+        kategori: "Özet Grafikler",
+        tur: "Özet Grafik",
+        gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/D%C3%BC%C5%9F%C3%BCnceyi_Geli%C5%9Ftirme_Yollar%C4%B1_G%C3%B6rseli.png",
+        link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/D%C3%BC%C5%9F%C3%BCnceyi_Geli%C5%9Ftirme_Yollar%C4%B1_G%C3%B6rseli.png"
+      },
+      {
+        baslik: "Metinde Yüzey ve Derin Anlam – Özet Görsel",
+        aciklama: "Metinde doğrudan söylenen yüzey anlam ile bağlamdan ve ipuçlarından çıkarılan derin anlamın karşılaştırmalı görsel özeti.",
+        kategori: "Özet Grafikler",
+        tur: "Özet Grafik",
+        gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Okudu%C4%9Funu_Anlama_Rehberi.png",
+        link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Okudu%C4%9Funu_Anlama_Rehberi.png"
+      },
+      {
+        baslik: "Metinde Yüzey ve Derin Anlam – Detaylı Görsel",
+        aciklama: "Yüzey anlam ve derin anlam arasındaki farkları örneklerle gösteren özet grafik.",
+        kategori: "Özet Grafikler",
+        tur: "Özet Grafik",
+        gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Metinde_Y%C3%BCzey_ve_Derin_Anlam%20(1).png",
+        link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Metinde_Y%C3%BCzey_ve_Derin_Anlam%20(1).png"
+      },
+      {
+        baslik: "5. Sınıf Söz Sanatları Rehberi – Özet Görsel",
+        aciklama: "Kişileştirme, benzetme, konuşturma ve abartma söz sanatlarını örneklerle özetleyen görsel rehber.",
+        kategori: "Özet Grafikler",
+        tur: "Özet Grafik",
+        gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/5._S%C4%B1n%C4%B1f_S%C3%B6z_Sanatlar%C4%B1_Rehberi%20(2).png",
+        link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/5._S%C4%B1n%C4%B1f_S%C3%B6z_Sanatlar%C4%B1_Rehberi%20(2).png"
+      },
+      {
+        baslik: "Hikâyenin Yapı Unsurları ve Anlatım Özellikleri – Özet Görsel",
+        aciklama: "Olay, kişiler, mekân, zaman, anlatıcı türleri (1. ve 3. kişi ağzı) ile gerçek ve kurgusal unsurların görsel özeti.",
+        kategori: "Özet Grafikler",
+        tur: "Özet Grafik",
+        gorsel: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Hik%C3%A2yenin_Yap%C4%B1_Unsurlar%C4%B1_%C4%B0nfografi%C4%9Fi.png",
+        link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/Hik%C3%A2yenin_Yap%C4%B1_Unsurlar%C4%B1_%C4%B0nfografi%C4%9Fi.png"
+      },
+
+      // İNTERAKTİF 10 SORULUK 5. SINIF OYUNLARI
+      {
+        baslik: "Düşünceyi Geliştirme Yolları Oyunu",
+        aciklama: "10 soru, 3 can ve seri bonus puanlı eğlenceli 5. sınıf Türkçe oyunu.",
+        kategori: "Dijital Oyunlar",
+        tur: "İnteraktif Oyun",
+        oyunId: "dusunceyiGelistirme"
+      },
+      {
+        baslik: "Yüzey mi, Derin Anlam mı? Oyunu",
+        aciklama: "Doğrudan söylenen (yüzey) ve ipucundan çıkarılan (derin) anlamı ayırt edeceğin 10 soruluk oyun.",
+        kategori: "Dijital Oyunlar",
+        tur: "İnteraktif Oyun",
+        oyunId: "derinAnlam"
+      },
+      {
+        baslik: "Söz Sanatları Avcısı Oyunu",
+        aciklama: "Kişileştirme, benzetme, konuşturma ve abartma avına çıkacağın 10 soruluk eğlenceli oyun.",
+        kategori: "Dijital Oyunlar",
+        tur: "İnteraktif Oyun",
+        oyunId: "sozSanatlari"
+      },
+      {
+        baslik: "Tren Hattı Kaosu: Hikâye Unsurları",
+        aciklama: "Cümleler üzerinden kişi, yer (mekân), zaman ve olay unsurlarını bulacağın, 27 saniye süreli eğlenceli oyun.",
+        kategori: "Dijital Oyunlar",
+        tur: "Web Oyunu",
+        link: "https://tren-hatti-kaosu.netlify.app/"
+      },
+      {
+        baslik: "Uzayda Hikâye Unsurları (Space Story Elements)",
+        aciklama: "Uzay temalı bu interaktif oyunda hikâye unsurlarını (kişi, yer, zaman, olay) bulup puan topla!",
+        kategori: "Dijital Oyunlar",
+        tur: "Web Oyunu",
+        link: "https://space-story-elements.netlify.app/"
+      },
+
+      // GOOGLE DRIVE ARŞİVİ
+      {
+        baslik: "Türkçe 1. Dönem 2. Ortak Sınav Senaryosu",
+        aciklama: "5. Sınıf Türkçe 1. Dönem 2. Ortak Yazılı Sınavı Senaryo 1 öğrenme çıktıları ve soru dağılım tablosu (Toplam 6 soru).",
+        kategori: "Sınav Senaryosu",
+        tur: "Sınav Senaryosu",
+        senaryo: true
+      },
+      {
+        baslik: "5. Sınıf Türkçe Yazılıya Hazırlık Konu Anlatımı (PDF)",
+        aciklama: "Yazılıya hazırlık için hazırladığımız özet konu anlatım dosyası. Site içinde ayrı sayfada okuyabilir veya indirebilirsin.",
+        kategori: "Yazılıya Hazırlık Çalışma Kağıtları",
+        tur: "Özet PDF",
+        pdfUrl: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/5.%20S%C4%B1n%C4%B1f%20T%C3%BCrk%C3%A7e%20Yaz%C4%B1l%C4%B1ya%20Haz%C4%B1rl%C4%B1k%20Konu%20Anlat%C4%B1m%C4%B1.pdf",
+        link: "https://raw.githubusercontent.com/fatihzengin123-tech/fotolar/main/5.%20S%C4%B1n%C4%B1f%20T%C3%BCrk%C3%A7e%20Yaz%C4%B1l%C4%B1ya%20Haz%C4%B1rl%C4%B1k%20Konu%20Anlat%C4%B1m%C4%B1.pdf"
+      },
+      {
+        baslik: "Tüm PDF ve Çalışma Kağıtları (Drive)",
+        aciklama: "Yazılıya hazırlık çalışma kağıtları, testler ve sınıf içi etkinlik PDF dosyalarının bulunduğu ortak klasör.",
+        kategori: "Yazılıya Hazırlık Çalışma Kağıtları",
+        tur: "Google Drive Klasörü",
+        link: DRIVE_KLASOR_LINK
+      },
+      {
+        baslik: "Dijital Oyunlar Sayfası (Google Sites)",
+        aciklama: "Ekstra oyunlar ve sınıf etkinlikleri için Google Sites Dijital Oyunlar sayfası.",
+        kategori: "Dijital Oyunlar",
+        tur: "Web Sayfası",
+        link: "https://sites.google.com/view/turkceatolyesi/dijital-oyunlar"
       }
+    ];
+
+    // 10 Soruluk 5. Sınıf Oyun Verileri
+    const OYUN_VERILERI = {
+      dusunceyiGelistirme: {
+        baslik: "Düşünceyi Geliştirme Yolları Oyunu",
+        sorular: [
+          { soru: "“Kitap, insanı başka dünyalara taşıyan sessiz bir öğretmendir.” cümlesinde hangi yol kullanılmıştır?", secenekler: ["Tanımlama", "Örneklendirme", "Sayısal Veriler", "Tanık Gösterme"], dogru: 0, aciklama: "“...nedir?” sorusuna cevap verdiği için tanımlamadır." },
+          { soru: "“Yaz ayları kış aylarına göre çok daha sıcak ve uzun geçer.” cümlesinde ne vardır?", secenekler: ["Benzetme", "Karşılaştırma", "Örneklendirme", "Tanımlama"], dogru: 1, aciklama: "Yaz ve kış ayları sıcaklık ve süre bakımından karşılaştırılmıştır." },
+          { soru: "“Türkiye’nin yüz ölçümü 783.562 kilometrekaredir.” cümlesi hangisine örnektir?", secenekler: ["Benzetme", "Sayısal Verilerden Yararlanma", "Tanımlama", "Örneklendirme"], dogru: 1, aciklama: "Kesin bir sayısal bilgi paylaşılmıştır." },
+          { soru: "“Kışın yenmesi gereken meyvelerden bazıları portakal, mandalina ve elmadır.” cümlesinde ne yapılmıştır?", secenekler: ["Örneklendirme", "Karşılaştırma", "Benzetme", "Tanımlama"], dogru: 0, aciklama: "Meyvelere somut örnekler verilmiştir." },
+          { soru: "“Çocuğun gözleri yıldız gibi parlıyordu.” cümlesinde hangi yol kullanılmıştır?", secenekler: ["Sayısal Veriler", "Benzetme", "Tanımlama", "Karşılaştırma"], dogru: 1, aciklama: "Gözler parlaklık yönünden yıldıza benzetilmiştir." },
+          { soru: "“Kütüphane, kitapların düzenli olarak korunduğu ve okunduğu yerdir.” cümlesi hangisidir?", secenekler: ["Tanımlama", "Karşılaştırma", "Örneklendirme", "Benzetme"], dogru: 0, aciklama: "Kütüphanenin ne olduğunu açıklamaktadır." },
+          { soru: "“Bu yıl sınıfa geçen yıla göre 5 öğrenci daha fazla katıldı.” cümlesinde hangisi vardır?", secenekler: ["Benzetme", "Örneklendirme", "Karşılaştırma", "Tanımlama"], dogru: 2, aciklama: "Bu yıl ve geçen yıl öğrenci sayısı bakımından karşılaştırılmıştır." },
+          { soru: "“Sağlıklı yaşam için yüzme, koşu ve bisiklet gibi sporlar yapılabilir.” cümlesi hangisine örnektir?", secenekler: ["Örneklendirme", "Sayısal Veriler", "Tanımlama", "Benzetme"], dogru: 0, aciklama: "Spor türleri sıralanarak örneklendirme yapılmıştır." },
+          { soru: "“Kardeşim pamuk gibi yumuşacık bir yastık seçti.” cümlesinde ne kullanılmıştır?", secenekler: ["Tanımlama", "Benzetme", "Sayısal Veriler", "Karşılaştırma"], dogru: 1, aciklama: "Yastık yumuşaklık yönünden pamuğa benzetilmiştir." },
+          { soru: "“Okulumuzda toplam 24 derslik ve 620 öğrenci bulunmaktadır.” cümlesinde hangisi vardır?", secenekler: ["Benzetme", "Tanımlama", "Sayısal Verilerden Yararlanma", "Örneklendirme"], dogru: 2, aciklama: "Sayısal bilgiler verilerek düşünce inandırıcı kılınmıştır." }
+        ]
+      },
+      derinAnlam: {
+        baslik: "Yüzey mi, Derin Anlam mı? Oyunu",
+        sorular: [
+          { soru: "“Ali saat 08.00’de okul bahçesine girdi.” cümlesindeki anlam hangisidir?", secenekler: ["Yüzey Anlam (Doğrudan söylenen)", "Derin Anlam (İpucundan çıkarılan)"], dogru: 0, aciklama: "Bilgi metinde açıkça ve doğrudan söylenmiştir." },
+          { soru: "“Ayşe şemsiyesini açıp koşarak otobüs durağına gitti.” cümlesinden yağmur yağdığını anlamak hangisidir?", secenekler: ["Yüzey Anlam (Doğrudan söylenen)", "Derin Anlam (İpucundan çıkarılan)"], dogru: 1, aciklama: "Yağmur doğrudan yazılmamış, şemsiye ipucundan çıkarılmıştır." },
+          { soru: "“Masa üzerinde üç tane kırmızı elma vardı.” cümlesindeki bilgi hangisidir?", secenekler: ["Yüzey Anlam (Doğrudan söylenen)", "Derin Anlam (İpucundan çıkarılan)"], dogru: 0, aciklama: "Elma sayısı ve rengi açıkça yazılmıştır." },
+          { soru: "“Ece esneyerek gözlerini ovuşturdu ve ışığı kapattı.” cümlesinden Ece’nin uykusunun geldiğini anlamak hangisidir?", secenekler: ["Yüzey Anlam (Doğrudan söylenen)", "Derin Anlam (İpucundan çıkarılan)"], dogru: 1, aciklama: "Uykusu geldiği açıkça yazılmamış, davranışlarından çıkarılmıştır." },
+          { soru: "“Öğretmen tahtaya iki yeni soru yazdı.” ifadesi hangi anlamdadır?", secenekler: ["Yüzey Anlam (Doğrudan söylenen)", "Derin Anlam (İpucundan çıkarılan)"], dogru: 0, aciklama: "Olay doğrudan ve açıkça ifade edilmiştir." },
+          { soru: "“Mert sınav sonucunu görünce zıplayıp arkadaşlarına sarıldı.” cümlesinden sınavının iyi geçtiğini anlamak hangisidir?", secenekler: ["Yüzey Anlam (Doğrudan söylenen)", "Derin Anlam (İpucundan çıkarılan)"], dogru: 1, aciklama: "Sevinci ve başarısı hareketlerinden çıkarılmıştır." },
+          { soru: "“Kedi, süt kâsesinin yanına oturdu.” cümlesindeki bilgi hangisidir?", secenekler: ["Yüzey Anlam (Doğrudan söylenen)", "Derin Anlam (İpucundan çıkarılan)"], dogru: 0, aciklama: "Metinde doğrudan söylenen açık bir bilgidir." },
+          { soru: "“Dışarı çıkarken atkısını, beresini ve kalın montunu giydi.” cümlesinden havanın soğuk olduğunu anlamak hangisidir?", secenekler: ["Yüzey Anlam (Doğrudan söylenen)", "Derin Anlam (İpucundan çıkarılan)"], dogru: 1, aciklama: "Havanın soğuk olduğu doğrudan söylenmemiş, kıyafetlerden çıkarılmıştır." },
+          { soru: "“Kütüphane cuma günü saat 17.00’de kapanıyor.” cümlesindeki bilgi hangisidir?", secenekler: ["Yüzey Anlam (Doğrudan söylenen)", "Derin Anlam (İpucundan çıkarılan)"], dogru: 0, aciklama: "Kapanış saati doğrudan yazılmıştır." },
+          { soru: "“Zil çalınca herkes çantasını kapıp bahçeye koştu.” cümlesinden teneffüsün başladığını anlamak hangisidir?", secenekler: ["Yüzey Anlam (Doğrudan söylenen)", "Derin Anlam (İpucundan çıkarılan)"], dogru: 1, aciklama: "Teneffüs kelimesi geçmez ama ipuçlarından bunu çıkarırız." }
+        ]
+      },
+      sozSanatlari: {
+        baslik: "Söz Sanatları Avcısı Oyunu",
+        sorular: [
+          { soru: "“Rüzgâr bütün gece ağacın yapraklarına şarkı söyledi.” cümlesinde hangi söz sanatı vardır?", secenekler: ["Kişileştirme", "Benzetme", "Abartma", "Konuşturma"], dogru: 0, aciklama: "Rüzgâra insana özgü şarkı söyleme özelliği verilmiştir." },
+          { soru: "“Bir of çeksem karşıki dağlar yıkılır.” cümlesinde hangi söz sanatı vardır?", secenekler: ["Benzetme", "Abartma", "Kişileştirme", "Konuşturma"], dogru: 1, aciklama: "Durum olduğundan çok fazla büyütülmüştür." },
+          { soru: "“Küçük karınca, ‘Yoruldum, biraz dinlenmeliyim.’ dedi.” cümlesinde hangisi vardır?", secenekler: ["Konuşturma", "Abartma", "Benzetme", "Karşılaştırma"], dogru: 0, aciklama: "Karınca insan gibi konuşturulmuştur." },
+          { soru: "“Aslan gibi cesur bir çocuktu.” cümlesinde hangi söz sanatı kullanılmıştır?", secenekler: ["Abartma", "Kişileştirme", "Benzetme", "Konuşturma"], dogru: 2, aciklama: "Çocuk cesurluk yönünden aslana benzetilmiştir." },
+          { soru: "“Güneş bize bakıp neşeyle gülümsedi.” cümlesinde hangisi vardır?", secenekler: ["Kişileştirme", "Abartma", "Benzetme", "Konuşturma"], dogru: 0, aciklama: "Güneşe gülümseme (insan özelliği) verilmiştir." },
+          { soru: "“Gözünden akan yaşlar bir nehir gibi aktı.” cümlesinde hem benzetme hem de hangisi vardır?", secenekler: ["Konuşturma", "Abartma", "Tanımlama", "Örneklendirme"], dogru: 1, aciklama: "Gözyaşının nehir olması aşırı bir büyütmedir." },
+          { soru: "“Papatya, ‘Beni koparmayın, güneşi izliyorum.’ diye seslendi.” cümlesinde hangisi vardır?", secenekler: ["Benzetme", "Abartma", "Konuşturma", "Karşılaştırma"], dogru: 2, aciklama: "Papatyaya söz söyletilmiştir." },
+          { soru: "“İnci gibi bembeyaz dişleri vardı.” cümlesinde hangi söz sanatı vardır?", secenekler: ["Benzetme", "Kişileştirme", "Konuşturma", "Abartma"], dogru: 0, aciklama: "Dişler beyazlık bakımından inciye benzetilmiştir." },
+          { soru: "“Çantam o kadar ağırdı ki içinde sanki koca bir dağ vardı.” cümlesinde hangisi vardır?", secenekler: ["Konuşturma", "Abartma", "Kişileştirme", "Tanımlama"], dogru: 1, aciklama: "Çantanın ağırlığı abartılmıştır." },
+          { soru: "“Yaşlı çınar ağacı, yorgun kollarını gökyüzüne açtı.” cümlesinde hangi söz sanatı vardır?", secenekler: ["Kişileştirme", "Abartma", "Benzetme", "Konuşturma"], dogru: 0, aciklama: "Ağaca yorulma ve kollarını açma özelliği verilmiştir." }
+        ]
+      }
+    };
+
+    // Uygulama Durumu
+    let aktifKategori = "Tümü";
+    let aramaMetni = "";
+    let aktifOyun = null;
+    let soruIndex = 0;
+    let puan = 0;
+    let can = 3;
+    let seri = 0;
+
+    // DOM Referansları
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const searchInput = document.getElementById("searchInput");
+    const categoryContainer = document.getElementById("categoryContainer");
+    const cardsGrid = document.getElementById("cardsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const gameModal = document.getElementById("gameModal");
+    const closeGameModal = document.getElementById("closeGameModal");
+    const gameTitle = document.getElementById("gameTitle");
+    const gameLives = document.getElementById("gameLives");
+    const gameScore = document.getElementById("gameScore");
+    const gameStreak = document.getElementById("gameStreak");
+    const gameProgress = document.getElementById("gameProgress");
+    const gameBody = document.getElementById("gameBody");
+    const rewardOverlay = document.getElementById("rewardOverlay");
+    const rewardEmoji = document.getElementById("rewardEmoji");
+    const rewardText = document.getElementById("rewardText");
+    const pwaModal = document.getElementById("pwaModal");
+    const openPwaBtn = document.getElementById("openPwaBtn");
+    const openPwaBtnMobile = document.getElementById("openPwaBtnMobile");
+    const closePwaModal = document.getElementById("closePwaModal");
+    const closePwaBtn = document.getElementById("closePwaBtn");
+    const pdfModal = document.getElementById("pdfModal");
+    const pdfModalTitle = document.getElementById("pdfModalTitle");
+    const pdfDownloadLink = document.getElementById("pdfDownloadLink");
+    const pdfFrame = document.getElementById("pdfFrame");
+    const closePdfModal = document.getElementById("closePdfModal");
+    const videoModal = document.getElementById("videoModal");
+    const videoModalTitle = document.getElementById("videoModalTitle");
+    const videoExternalLink = document.getElementById("videoExternalLink");
+    const videoFrame = document.getElementById("videoFrame");
+    const closeVideoModal = document.getElementById("closeVideoModal");
+    const senaryoModal = document.getElementById("senaryoModal");
+    const closeSenaryoModal = document.getElementById("closeSenaryoModal");
+
+    // Tema Yönetimi
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle("dark", isDark);
+      themeIcon.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("turkce-atolyesi-theme", isDark ? "dark" : "light");
     }
 
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      filterCards();
+    const savedTheme = localStorage.getItem("turkce-atolyesi-theme");
+    applyTheme(savedTheme === "dark");
+
+    themeToggleBtn.addEventListener("click", () => {
+      applyTheme(!document.documentElement.classList.contains("dark"));
+    });
+
+    // Kategori Butonlarını Çiz
+    function renderCategories() {
+      const kategoriler = Object.keys(KATEGORI_AYARLARI);
+      categoryContainer.innerHTML = kategoriler.map((kat) => {
+        const adet = kat === "Tümü"
+          ? ICERIKLER.length
+          : ICERIKLER.filter((item) => item.kategori === kat).length;
+        const aktif = kat === aktifKategori;
+        return `
+          <button
+            type="button"
+            data-kat="${kat}"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl text-xs sm:text-sm font-semibold border transition-all ${
+              aktif
+                ? "bg-brand-600 text-white border-brand-600 shadow-sm shadow-brand-500/30"
+                : "bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-brand-400"
+            }"
+          >
+            <span>${KATEGORI_AYARLARI[kat].ikon}</span>
+            <span>${kat}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[11px] ${
+              aktif ? "bg-white/20 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400"
+            }">${adet}</span>
+          </button>
+        `;
+      }).join("");
+
+      categoryContainer.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          aktifKategori = btn.dataset.kat;
+          renderCategories();
+          renderCards();
+        });
+      });
     }
 
-    function filterCards() {
-      const q = document.getElementById("search-input").value.toLowerCase().trim();
-      const cards = document.querySelectorAll("#cards-grid .card");
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const cat = card.getAttribute("data-category");
-        const text = (card.getAttribute("data-search") + " " + card.innerText).toLowerCase();
-        const matchesCat = currentCategory === "all" || cat === currentCategory;
-        const matchesSearch = !q || text.includes(q);
-
-        if (matchesCat && matchesSearch) {
-          card.style.display = "flex";
-          visibleCount++;
-        } else {
-          card.style.display = "none";
-        }
+    // Kartları Çiz
+    function renderCards() {
+      const aranan = aramaMetni.trim().toLowerCase();
+      const filtrelenmis = ICERIKLER.filter((item) => {
+        const katUygun = aktifKategori === "Tümü" || item.kategori === aktifKategori;
+        const aramaUygun =
+          !aranan ||
+          item.baslik.toLowerCase().includes(aranan) ||
+          item.aciklama.toLowerCase().includes(aranan) ||
+          item.kategori.toLowerCase().includes(aranan) ||
+          item.tur.toLowerCase().includes(aranan);
+        return katUygun && aramaUygun;
       });
 
-      document.getElementById("empty-msg").style.display = visibleCount === 0 ? "block" : "none";
+      if (filtrelenmis.length === 0) {
+        cardsGrid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      cardsGrid.innerHTML = filtrelenmis.map((item) => {
+        const ayar = KATEGORI_AYARLARI[item.kategori] || { ikon: "📌" };
+
+        const thumbnailHtml = item.youtubeId
+          ? `
+            <div class="relative aspect-video w-full overflow-hidden bg-slate-200 dark:bg-slate-800 cursor-pointer" data-video-id="${item.youtubeId}" data-video-title="${item.baslik}" data-video-link="${item.link}">
+              <img
+                src="https://img.youtube.com/vi/${item.youtubeId}/hqdefault.jpg"
+                alt="${item.baslik}"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                onerror="this.onerror=null;this.src='https://placehold.co/480x360/2563eb/ffffff?text=YouTube+Video';"
+              />
+              <div class="absolute inset-0 bg-slate-950/25 group-hover:bg-slate-950/10 transition-colors flex items-center justify-center">
+                <div class="w-12 h-12 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-lg shadow-black/30 transition-transform duration-200 group-hover:scale-110">
+                  <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </div>
+              </div>
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/75 text-white backdrop-blur-sm">
+                YouTube
+              </span>
+            </div>
+          `
+          : item.gorsel
+          ? `
+            <div class="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+              <img
+                src="${item.gorsel}"
+                alt="${item.baslik}"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                onerror="this.onerror=null;this.src='https://placehold.co/640x360/7c3aed/ffffff?text=Özet+Grafik';"
+              />
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-bold bg-violet-600/90 text-white backdrop-blur-sm">
+                Özet Görsel
+              </span>
+            </div>
+          `
+          : `
+            <div class="relative aspect-video w-full overflow-hidden ${
+              item.kategori === "Dijital Oyunlar"
+                ? "bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600"
+                : item.kategori === "Özet Grafikler"
+                ? "bg-gradient-to-br from-violet-500 via-purple-500 to-indigo-600"
+                : item.kategori === "Yazılıya Hazırlık Çalışma Kağıtları"
+                ? "bg-gradient-to-br from-orange-400 via-amber-500 to-rose-500"
+                : "bg-gradient-to-br from-blue-500 via-brand-600 to-indigo-600"
+            } flex flex-col items-center justify-center text-white p-4 text-center">
+              <div class="text-5xl mb-2 drop-shadow-md transition-transform duration-300 group-hover:scale-110">
+                ${ayar.ikon}
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/20 backdrop-blur-sm border border-white/25">
+                ${item.tur}
+              </span>
+            </div>
+          `;
+
+        const actionHtml = item.oyunId
+          ? `
+            <button
+              type="button"
+              data-oyun="${item.oyunId}"
+              class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm"
+            >
+              🎮 Oyunu Başlat
+            </button>
+          `
+          : item.youtubeId
+          ? `
+            <button
+              type="button"
+              data-video-id="${item.youtubeId}"
+              data-video-title="${item.baslik}"
+              data-video-link="${item.link}"
+              class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm"
+            >
+              ▶ Sayfada İzle
+            </button>
+          `
+          : item.pdfUrl
+          ? `
+            <button
+              type="button"
+              data-pdf="${item.pdfUrl}"
+              data-pdf-title="${item.baslik}"
+              class="w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm"
+            >
+              📖 Özet PDF'i Aç
+            </button>
+          `
+          : item.senaryo
+          ? `
+            <button
+              type="button"
+              data-senaryo="true"
+              class="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm"
+            >
+              📋 Senaryo Tablosunu Aç
+            </button>
+          `
+          : `
+            <a
+              href="${item.link}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-2.5 px-4 rounded-xl ${
+                item.gorsel
+                  ? "bg-violet-600 hover:bg-violet-700"
+                  : "bg-brand-600 hover:bg-brand-700"
+              } text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm"
+            >
+              ${item.gorsel ? "🔍 Görseli Tam Ekran Aç ↗" : "Aç ↗"}
+            </a>
+          `;
+
+        return `
+          <article class="group bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex flex-col">
+            ${thumbnailHtml}
+            <div class="p-5 flex-1 flex flex-col">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                  ${ayar.ikon} ${item.kategori}
+                </span>
+              </div>
+              <h2 class="font-extrabold text-base sm:text-lg leading-snug mb-2 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                ${item.baslik}
+              </h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mb-5 flex-1">
+                ${item.aciklama}
+              </p>
+              ${actionHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      cardsGrid.querySelectorAll("button[data-oyun]").forEach((btn) => {
+        btn.addEventListener("click", () => startGame(btn.dataset.oyun));
+      });
+
+      cardsGrid.querySelectorAll("button[data-pdf]").forEach((btn) => {
+        btn.addEventListener("click", () => openPdfViewer(btn.dataset.pdf, btn.dataset.pdfTitle));
+      });
+
+      cardsGrid.querySelectorAll("[data-video-id]").forEach((el) => {
+        el.addEventListener("click", () => openVideoPlayer(el.dataset.videoId, el.dataset.videoTitle, el.dataset.videoLink));
+      });
+
+      cardsGrid.querySelectorAll("button[data-senaryo]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          senaryoModal.classList.remove("hidden");
+          senaryoModal.classList.add("flex");
+        });
+      });
     }
 
-    loadTheme();
+    // Video Oynatıcı Aç/Kapat
+    function openVideoPlayer(videoId, title, externalUrl) {
+      videoModalTitle.textContent = `🎬 ${title}`;
+      videoExternalLink.href = externalUrl || `https://www.youtube.com/watch?v=${videoId}`;
+      videoFrame.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+      videoModal.classList.remove("hidden");
+      videoModal.classList.add("flex");
+    }
+
+    function closeVideoPlayer() {
+      videoModal.classList.add("hidden");
+      videoModal.classList.remove("flex");
+      videoFrame.src = "";
+    }
+
+    // PDF Görüntüleyici Aç/Kapat
+    function openPdfViewer(url, title) {
+      pdfModalTitle.textContent = `📄 ${title}`;
+      pdfDownloadLink.href = url;
+      pdfFrame.src = `https://docs.google.com/gview?url=${encodeURIComponent(url)}&embedded=true`;
+      pdfModal.classList.remove("hidden");
+      pdfModal.classList.add("flex");
+    }
+
+    function closePdfViewer() {
+      pdfModal.classList.add("hidden");
+      pdfModal.classList.remove("flex");
+      pdfFrame.src = "";
+    }
+
+    // Ödül Gülücüğü Göster
+    function showRewardSmile(isStreak) {
+      const emojiler = ["😄", "🥳", "🤩", "🌟", "😁"];
+      rewardEmoji.textContent = emojiler[Math.floor(Math.random() * emojiler.length)];
+      rewardText.textContent = isStreak ? "Süper Seri! +5 Bonus!" : "Aferin!";
+      rewardOverlay.classList.remove("hidden");
+      rewardOverlay.classList.remove("reward-pop");
+      void rewardOverlay.offsetWidth;
+      rewardOverlay.classList.add("reward-pop");
+      setTimeout(() => {
+        rewardOverlay.classList.add("hidden");
+      }, 1000);
+    }
+
+    // Oyunu Başlat
+    function startGame(oyunId) {
+      aktifOyun = oyunId;
+      soruIndex = 0;
+      puan = 0;
+      can = 3;
+      seri = 0;
+      gameTitle.textContent = OYUN_VERILERI[oyunId].baslik;
+      gameModal.classList.remove("hidden");
+      gameModal.classList.add("flex");
+      renderGameQuestion();
+    }
+
+    function updateGameHud(toplam) {
+      gameLives.textContent = "❤️".repeat(Math.max(0, can)) + "🖤".repeat(Math.max(0, 3 - can));
+      gameScore.textContent = `Puan: ${puan}`;
+      gameStreak.textContent = seri >= 2 ? `🔥 ${seri}x Seri` : "";
+      gameProgress.style.width = `${Math.round((soruIndex / toplam) * 100)}%`;
+    }
+
+    function renderGameQuestion() {
+      const oyun = OYUN_VERILERI[aktifOyun];
+      const toplam = oyun.sorular.length;
+      updateGameHud(toplam);
+
+      if (can <= 0 || soruIndex >= toplam) {
+        const kazandi = can > 0;
+        gameBody.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="text-6xl">${kazandi ? "🏆" : "💪"}</div>
+            <h4 class="text-2xl font-extrabold">${kazandi ? "Tebrikler!" : "İyi Denemeydi!"}</h4>
+            <p class="text-slate-600 dark:text-slate-300 text-sm">
+              Toplam Puanın: <strong class="text-emerald-600 dark:text-emerald-400 text-lg">${puan}</strong>
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+              <button id="replayGameBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">
+                🔄 Tekrar Oyna
+              </button>
+              <button id="exitGameBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold text-sm">
+                Kapat
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById("replayGameBtn").addEventListener("click", () => startGame(aktifOyun));
+        document.getElementById("exitGameBtn").addEventListener("click", closeGame);
+        return;
+      }
+
+      const s = oyun.sorular[soruIndex];
+      gameBody.innerHTML = `
+        <div class="space-y-4">
+          <div class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+            Soru ${soruIndex + 1} / ${toplam}
+          </div>
+          <p class="text-base sm:text-lg font-bold leading-relaxed">${s.soru}</p>
+          <div class="grid gap-2.5">
+            ${s.secenekler.map((sec, idx) => `
+              <button
+                type="button"
+                data-idx="${idx}"
+                class="option-btn w-full text-left px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-brand-500 hover:bg-brand-50 dark:hover:bg-brand-500/10 font-semibold text-sm transition-all"
+              >
+                ${sec}
+              </button>
+            `).join("")}
+          </div>
+          <div id="questionFeedback" class="hidden p-3.5 rounded-2xl text-sm font-medium"></div>
+          <button id="nextQuestionBtn" type="button" class="hidden w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm">
+            Sonraki Soru →
+          </button>
+        </div>
+      `;
+
+      const optionBtns = gameBody.querySelectorAll(".option-btn");
+      const feedbackEl = document.getElementById("questionFeedback");
+      const nextBtn = document.getElementById("nextQuestionBtn");
+
+      optionBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const secilen = Number(btn.dataset.idx);
+          optionBtns.forEach((b) => (b.disabled = true));
+
+          if (secilen === s.dogru) {
+            seri += 1;
+            const bonus = seri >= 2 ? 5 : 0;
+            puan += 10 + bonus;
+            btn.classList.add("!bg-emerald-100", "!border-emerald-500", "text-emerald-900", "dark:!bg-emerald-500/20", "dark:text-emerald-200");
+            feedbackEl.className = "p-3.5 rounded-2xl text-sm font-medium bg-emerald-50 dark:bg-emerald-500/10 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-500/30";
+            feedbackEl.textContent = `✅ Doğru! ${s.aciklama}`;
+            showRewardSmile(seri >= 2);
+          } else {
+            seri = 0;
+            can -= 1;
+            btn.classList.add("!bg-rose-100", "!border-rose-500", "text-rose-900", "dark:!bg-rose-500/20", "dark:text-rose-200");
+            optionBtns[s.dogru].classList.add("!bg-emerald-100", "!border-emerald-500", "text-emerald-900", "dark:!bg-emerald-500/20", "dark:text-emerald-200");
+            feedbackEl.className = "p-3.5 rounded-2xl text-sm font-medium bg-rose-50 dark:bg-rose-500/10 text-rose-800 dark:text-rose-200 border border-rose-200 dark:border-rose-500/30";
+            feedbackEl.textContent = `❌ Yanlış. ${s.aciklama}`;
+          }
+
+          updateGameHud(toplam);
+          feedbackEl.classList.remove("hidden");
+          nextBtn.classList.remove("hidden");
+        });
+      });
+
+      nextBtn.addEventListener("click", () => {
+        soruIndex += 1;
+        renderGameQuestion();
+      });
+    }
+
+    function closeGame() {
+      gameModal.classList.add("hidden");
+      gameModal.classList.remove("flex");
+    }
+
+    // Olay Dinleyicileri
+    searchInput.addEventListener("input", (e) => {
+      aramaMetni = e.target.value;
+      renderCards();
+    });
+
+    closeGameModal.addEventListener("click", closeGame);
+    gameModal.addEventListener("click", (e) => {
+      if (e.target === gameModal) closeGame();
+    });
+
+    const openPwa = () => {
+      pwaModal.classList.remove("hidden");
+      pwaModal.classList.add("flex");
+    };
+    const closePwa = () => {
+      pwaModal.classList.add("hidden");
+      pwaModal.classList.remove("flex");
+    };
+    openPwaBtn.addEventListener("click", openPwa);
+    openPwaBtnMobile.addEventListener("click", openPwa);
+    closePwaModal.addEventListener("click", closePwa);
+    closePwaBtn.addEventListener("click", closePwa);
+    pwaModal.addEventListener("click", (e) => {
+      if (e.target === pwaModal) closePwa();
+    });
+
+    closePdfModal.addEventListener("click", closePdfViewer);
+    pdfModal.addEventListener("click", (e) => {
+      if (e.target === pdfModal) closePdfViewer();
+    });
+
+    closeVideoModal.addEventListener("click", closeVideoPlayer);
+    videoModal.addEventListener("click", (e) => {
+      if (e.target === videoModal) closeVideoPlayer();
+    });
+
+    closeSenaryoModal.addEventListener("click", () => {
+      senaryoModal.classList.add("hidden");
+      senaryoModal.classList.remove("flex");
+    });
+    senaryoModal.addEventListener("click", (e) => {
+      if (e.target === senaryoModal) {
+        senaryoModal.classList.add("hidden");
+        senaryoModal.classList.remove("flex");
+      }
+    });
+
+    // İlk Yükleme
+    renderCategories();
+    renderCards();
   </script>
 </body>
 </html>
